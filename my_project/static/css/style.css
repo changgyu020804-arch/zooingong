@@ -1,0 +1,82 @@
+@import url('https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css');
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap'); 
+
+        body { 
+            font-family: 'NanumSquareRound', sans-serif; 
+            background-color: #eef2f9;
+            margin: 0; 
+            padding: 0; 
+            color: #333; 
+        }
+
+        header { background-color: #ff9f43; color: white; text-align: center; padding: 30px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 45px; letter-spacing: 1px; font-weight: normal; font-family: 'Bagel Fat One', cursive; }
+        header p { margin: 10px 0 0 0; font-size: 16px; opacity: 0.9; font-family: 'Bagel Fat One', cursive; }
+
+        .ticker-wrap { background-color: #fff3e0; 
+            padding: 10px 0; 
+            overflow: hidden; 
+            border-bottom: 1px solid #ffe0b2; 
+            white-space: nowrap; }
+        
+        .ticker-text { 
+            display: inline-block; 
+            font-weight: normal; 
+            color: #e67e22; 
+            font-size: 18px; 
+            animation: tickerFlow 20s linear infinite; 
+            font-family: '궁서', 'Gungsuh', serif; 
+        }
+        
+        @keyframes tickerFlow { 
+            0% { transform: translateX(100vw); } 
+            100% { transform: translateX(-100%); } 
+        }
+
+        .container { display: flex; max-width: 1200px; margin: 30px auto; padding: 0 20px; gap: 30px; }
+        .left-sidebar { width: 300px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; }
+
+        .box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .box h3 { margin-top: 0; color: #ff9f43; border-bottom: 2px solid #f4f6f9; padding-bottom: 10px; font-weight: 700; }
+
+        .login-box { text-align: center; }
+        .donation-goal { font-size: 13px; color: #555; margin-bottom: 5px; }
+        .donation-status { font-size: 14px; font-weight: bold; color: #2ed573; margin: 0; }
+        .rank-score { color: #ff9f43; font-weight: bold; }
+
+        .login-box input { width: 90%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+        .login-box button { width: 100%; padding: 10px; background-color: #ff9f43; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-family: inherit; }
+
+        .progress-bar { width: 100%; height: 18px; background-color: #eee; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        .progress-fill { width: 75%; height: 100%; background-color: #2ed573; border-radius: 10px; }
+
+        .ranking-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f4f6f9; padding-bottom: 10px; margin-bottom: 10px; }
+        .ranking-header h3 { margin: 0; border: none; padding: 0; font-size: 16px; }
+        .arrow-btn { background: none; border: none; color: #ff9f43; font-size: 18px; cursor: pointer; transition: 0.2s; }
+        .arrow-btn:hover { color: #ee5253; transform: scale(1.2); }
+        .rank-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+
+        .main-content { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .influencer-card { background: linear-gradient(135deg, #ff9f43, #ff7f50); color: white; padding: 25px; border-radius: 15px; display: flex; align-items: center; gap: 20px; box-shadow: 0 6px 15px rgba(255, 159, 67, 0.3); }
+        .influencer-pic { width: 90px; height: 90px; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 45px; }
+        .influencer-info h2 { margin: 0 0 5px 0; font-size: 22px; font-weight: 700; }
+        .influencer-info p { margin: 0; font-size: 15px; opacity: 0.9; }
+
+        .sos-banner { background-color: #ff4757; color: white; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; font-size: 16px; animation: pulse 2s infinite; cursor: pointer; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+
+        .board-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .board-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; cursor: pointer; transition: 0.3s; }
+        .board-card:hover { transform: translateY(-5px); border: 1px solid #ff9f43; }
+        .board-card h2 { margin: 0 0 10px 0; font-size: 20px; font-weight: 700; }
+        .board-card p { color: #777; font-size: 14px; margin: 0; }
+
+        .wide-board-card { background: white; padding: 20px 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: 0.3s; }
+        .wide-board-card:hover { transform: translateY(-3px); border: 1px solid #ff9f43; }
+        .wide-board-info h2 { margin: 0 0 5px 0; font-size: 20px; color: #333; font-weight: 700; }
+        .wide-board-info p { margin: 0; font-size: 14px; color: #777; }
+        .recent-post { background-color: #fff3e0; color: #e67e22; padding: 10px 15px; border-radius: 20px; font-size: 13px; font-weight: bold; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    

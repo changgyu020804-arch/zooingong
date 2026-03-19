@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주인공 | 펫이 주인공인 세상</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🐾 주인공 (Zoo-In-Gong)</h1>
+        <p>주인이 아닌 펫이 주인공이 되는 세상</p>
+    </header>
+
+    <div class="ticker-wrap">
+        <div class="ticker-text">
+            🚨 [속보] 말티즈 이엉뚱, 방금 앞산 공원 영역 표시 완료! 🐾 &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 🐱 [소식] 길냥이 나비, 츄르 3개째 획득 중... &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; 🏆 이번 주 꼬질왕 투표 마감 임박!
+        </div>
+    </div>
+
+    <div class="container">
+        <aside class="left-sidebar">
+            {% if logged_in_user %}
+                <div class="box login-box" style="text-align: center;">
+                    <h3>환영한다냥! 🐾</h3>
+                    <p style="font-size: 16px; font-weight: bold; color: #ffb142;">{{ logged_in_user }} 님</p>
+                    <p style="font-size: 13px; color: #666; margin-bottom: 15px;">오늘도 꼬질꼬질한 하루 되세요!</p>
+                    
+                    <a href="/logout" style="display: block; width: 100%; padding: 10px 0; background-color: #eee; color: #333; border-radius: 5px; text-decoration: none; font-size: 14px; font-weight: bold; box-sizing: border-box;">
+                        동물 세계에서 나가기 (로그아웃)
+                    </a>
+                </div>
+            {% else %}
+                <form action="/login" method="POST" class="box login-box">
+                    <h3>동물권 확인 🐾</h3>
+                    <input type="text" name="id" placeholder="비문 ID (코무늬)" required>
+                    <input type="password" name="pw" placeholder="비밀번호" required>
+                    
+                    <button type="submit" style="width: 100%; margin-bottom: 10px;">동물 세계로 입장하기</button>
+                    
+                    <div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #ddd;">
+                        <p style="font-size: 13px; color: #666; margin: 0 0 8px 0;">아직 동네 주민이 아니신가요?</p>
+                        <a href="/register" style="display: block; width: 100%; padding: 10px 0; background-color: #fff; color: #ffb142; border: 2px solid #ffb142; border-radius: 5px; text-decoration: none; font-size: 14px; font-weight: bold; text-align: center; box-sizing: border-box;">
+                            새 동물 등록하기 (회원가입)
+                        </a>
+                    </div>
+                </form>
+            {% endif %}
+
+            <div class="box donation-box">
+                <h3>💖 이달의 선한 킁킁</h3>
+                <p class="donation-goal">목표: 유기견 사료 100kg 기부</p>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <p class="donation-status">현재 75% 달성! (7,500 킁킁)</p>
+            </div>
+
+            <div class="box ranking-box">
+                <div class="ranking-header">
+                    <button class="arrow-btn" onclick="prevRank()">◀</button>
+                    <h3 id="rank-title">🏆 이번 주 꼬질꼬질왕</h3>
+                    <button class="arrow-btn" onclick="nextRank()">▶</button>
+                </div>
+                <div id="rank-content">
+                    <div class="rank-item"><span>🥇 1위 바둑이</span><span class="rank-score">1,204 킁킁</span></div>
+                    <div class="rank-item"><span>🥈 2위 천재</span><span class="rank-score">980 킁킁</span></div>
+                    <div class="rank-item"><span>🥉 3위 나비</span><span class="rank-score">750 킁킁</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="influencer-card">
+                <div class="influencer-pic">👑</div>
+                <div class="influencer-info">
+                    <h2>이달의 펫플루언서 인터뷰 🎤</h2>
+                    <p>"꼬질왕 1위 바둑이, 완벽한 진흙 목욕의 비결은 집사의 오열?" 👉 인터뷰 보러가기</p>
+                </div>
+            </div>
+
+            <div class="sos-banner">
+                🚨 [긴급 펫-앗이] 오늘 야근 확정! 2시간만 천재 산책시켜줄 동네 친구 구해요!
+            </div>
+
+            <div class="board-grid">
+                <div class="board-card"><h2>🐶 강아지 광장</h2><p>오늘 산책 폼 미쳤다멍!</p></div>
+                <div class="board-card"><h2>🐱 고양이 캣타워</h2><p>집사 놈이 츄르를 숨겼다냥.</p></div>
+                <div class="board-card"><h2>🐠 어항 속 세상</h2><p>뻐끔뻐끔.. 오늘 수질 최고다..</p></div>
+                <div class="board-card"><h2>🦎 희귀동물 세상</h2><p>나를 본적있니?!</p></div>
+            </div>
+
+            <div class="wide-board-card">
+                <div class="wide-board-info">
+                    <h2>📍 우리 동네 꿀팁 공유해요</h2>
+                    <p>양심 동물병원 후기부터 벚꽃 산책 코스까지! 동네 친구들의 찐 정보</p>
+                </div>
+                <div class="recent-post">💬 [속보] 보라매공원 강아지 놀이터 오늘 강쥐 많나요?</div>
+            </div>
+
+            <div class="wide-board-card">
+                <div class="wide-board-info">
+                    <h2>🤝 펫-앗이 (돌봄 품앗이)</h2>
+                    <p>서로 돕고 사는 동물 세계! 급할 때 내 새끼 산책/밥 좀 부탁한다냥</p>
+                </div>
+                <div class="recent-post">💬 [요청] 낼 점심에 1시간만 놀아주실 분 구해요 ㅠㅠ</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const rankData = [
+            {
+                title: "🏆 이번 주 꼬질꼬질왕",
+                items: [
+                    "<span>🥇 1위 바둑이</span><span class='rank-score'>1,204 킁킁</span>",
+                    "<span>🥈 2위 천재</span><span class='rank-score'>980 킁킁</span>",
+                    "<span>🥉 3위 나비</span><span class='rank-score'>750 킁킁</span>"
+                ]
+            },
+            {
+                title: "💖 이번 주 귀염둥이",
+                items: [
+                    "<span>🥇 1위 이엉뚱 (말티즈)</span><span class='rank-score'>2,500 킁킁</span>",
+                    "<span>🥈 2위 콩이 (푸들)</span><span class='rank-score'>1,920 킁킁</span>",
+                    "<span>🥉 3위 치즈 (코숏)</span><span class='rank-score'>1,430 킁킁</span>"
+                ]
+            },
+            {
+                title: "🍔 이번 주 뚱냥이",
+                items: [
+                    "<span>🥇 1위 가필드 (8kg)</span><span class='rank-score'>3,100 킁킁</span>",
+                    "<span>🥈 2위 돼장님 (7.5kg)</span><span class='rank-score'>2,800 킁킁</span>",
+                    "<span>🥉 3위 참치뱃살 (7kg)</span><span class='rank-score'>2,100 킁킁</span>"
+                ]
+            }
+        ];
+
+        let currentIndex = 0;
+
+        function updateRankDisplay() {
+            const titleElement = document.getElementById("rank-title");
+            const contentElement = document.getElementById("rank-content");
+            titleElement.innerText = rankData[currentIndex].title;
+            let newHTML = "";
+            for (let i = 0; i < rankData[currentIndex].items.length; i++) {
+                newHTML += `<div class="rank-item">${rankData[currentIndex].items[i]}</div>`;
+            }
+            contentElement.innerHTML = newHTML;
+        }
+
+        function nextRank() {
+            currentIndex = (currentIndex + 1) % rankData.length;
+            updateRankDisplay();
+        }
+
+        function prevRank() {
+            currentIndex = (currentIndex - 1 + rankData.length) % rankData.length;
+            updateRankDisplay();
+        }
+    </script>
+</body>
+</html>

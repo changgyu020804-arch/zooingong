@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주인공 | 동물 등록소 (회원가입)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* 기존의 귀여운 스타일 유지 */
+        body {
+            background-color: #fff9f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'sans-serif';
+            margin: 0;
+            min-height: 100vh; /* 항목이 많아졌으므로 min-height로 변경 */
+            padding: 40px 0; /* 위아래 여백 추가 */
+            box-sizing: border-box;
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+            border: 2px solid #ffda79;
+        }
+
+        .register-box h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .register-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* 항목이 많아져서 간격을 살짝 줄였습니다 */
+        }
+
+        .register-form input {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .register-form input:focus {
+            border-color: #ffb142;
+            box-shadow: 0 0 5px rgba(255, 177, 66, 0.5);
+        }
+
+        .section-divider {
+            border: 0;
+            border-top: 2px dashed #eee;
+            margin: 10px 0;
+        }
+
+        .register-form button {
+            padding: 15px;
+            background-color: #ffb142;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .register-form button:hover {
+            background-color: #ff9f43;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #ff9f43;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-header">
+        <h1>🐾 주인공 동물 등록소</h1>
+        <p>새로운 동물 친구의 상세 프로필을 작성해다냥!</p>
+    </div>
+
+    <div class="register-box">
+        <h2>발도장 꾹 찍기 🐾</h2>
+        <form action="/register" method="POST" class="register-form">
+            <input type="text" name="id" placeholder="사용할 비문 ID (코무늬)" required>
+            <input type="password" name="pw" placeholder="비밀번호 설정" required>
+            
+            <hr class="section-divider">
+            
+            <input type="text" name="species" placeholder="동물의 종 (예: 말티즈, 코숏)" required>
+            <input type="number" name="age" placeholder="나이 (숫자만 입력, 예: 3)" required>
+            <input type="text" name="weight" placeholder="몸무게 (예: 5.2kg)" required>
+            <input type="text" name="neighborhood" placeholder="사는 동네 (예: 보라매동)" required>
+            
+            <button type="submit">동물 세계 주민등록하기</button>
+        </form>
+        
+        <a href="/" class="back-link">🔙 동네 광장(메인)으로 돌아가기</a>
+    </div>
+</body>
+</html>
